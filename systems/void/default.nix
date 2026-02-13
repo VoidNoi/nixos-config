@@ -3,6 +3,7 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
+      ../../modules/podman
       #./vfio/vfio.nix
     ];
 
@@ -14,7 +15,11 @@
   users.users.noi = {
     isNormalUser = true;
     description = "noi";
-    extraGroups = [ "networkmanager" "wheel" "dialout" "scanner" "lp" "libvirtd" ];
+    extraGroups = [ "networkmanager" "wheel" "dialout" "scanner" "lp" "libvirtd" "kvm" "adbusers" ];
+  };
+
+  networking.hosts = {
+    "127.0.0.1" = ["youtube.com www.youtube.com youtu.be m.youtube.com"];
   };
  
   home-manager = {
@@ -29,12 +34,21 @@
     extraBackends = [ pkgs.hplipWithPlugin ];
   };
 
-  hardware.graphics = {
-    enable = true;
-    extraPackages = with pkgs; [
-      mesa.opencl # Enables Rusticl (OpenCL) support
-     rocmPackages.clr.icd
-    ];
+  hardware = {
+    graphics = {
+      enable = true;
+      enable32Bit = true;
+      extraPackages = with pkgs; [
+        mesa.opencl # Enables Rusticl (OpenCL) support
+        rocmPackages.clr.icd
+        amdvlk
+        driversi686Linux.amdvlk
+      ];
+    };
+    amdgpu.amdvlk = {
+      enable = true;
+      support32Bit.enable = true;
+    };
   };
   
   systemd.tmpfiles.rules = [
@@ -46,6 +60,9 @@
       enable = true;
       drivers = with pkgs; [ hplip ];
     };
+    udev.packages = [
+      pkgs.android-udev-rules
+    ];
   };
   
   programs = {
@@ -62,6 +79,7 @@
   };
 
   users.defaultUserShell = pkgs.zsh; 
+
   environment.systemPackages = with pkgs; [
     virt-manager
     v4l-utils
@@ -84,6 +102,7 @@
     remotePlay.openFirewall = true;
     dedicatedServer.openFirewall = true;
   };
+
 
   environment.sessionVariables = {
     ROC_ENABLE_PRE_VEGA= 1;

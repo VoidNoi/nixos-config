@@ -1,8 +1,9 @@
-{ inputs, ... }:
+{ inputs, pkgs, ... }:
 {
   
   nixpkgs.overlays = [
     inputs.nur.overlays.default
+    (import inputs.emacs-overlay)
     (final: prev: {
 
       # Add unstable packages as an overlay so that they are available in the
