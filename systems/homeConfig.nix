@@ -90,13 +90,16 @@ in {
     platformio
     php
     emmet-ls
-    nur.repos.nltch.spotify-adblock
+    #nur.repos.nltch.spotify-adblock
     streamrip
     fzf
     trash-cli
     ripdrag
     ghidra
     vpkedit
+    stremio
+    alsa-utils
+    nixpkgs-review
   ];
 
   home.sessionVariables = {

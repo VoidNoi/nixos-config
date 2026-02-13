@@ -11,6 +11,7 @@ in {
       ${builtins.readFile ./config.el}
       (setq dashboard-startup-banner "${emacsPath}/ouran.png")
       (load-file "${emacsPath}/arduino-cli-mode.el")
+      (setq org-clock-sound "${emacsPath}/bell.wav")
     '';
     
     extraPackages = epkgs: with epkgs; [ 
