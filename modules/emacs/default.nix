@@ -57,6 +57,7 @@ in {
       nerd-icons
       arduino-mode
       #arduino-cli-mode
+      org
       org-bullets
       org-super-agenda
       org-ql

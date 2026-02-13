@@ -83,6 +83,7 @@ in {
     exiftool
     librewolf-bin
     brave
+    qutebrowser
     nitch
     clang_18
     ffmpeg
@@ -95,6 +96,7 @@ in {
     trash-cli
     ripdrag
     ghidra
+    vpkedit
   ];
 
   home.sessionVariables = {

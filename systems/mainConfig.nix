@@ -19,6 +19,11 @@
   networking.nameservers = [ "45.148.31.10" "9.9.9.9" ];
   services.rpcbind.enable = true;
 
+  services.udev.packages = [ 
+    pkgs.platformio-core
+    pkgs.openocd
+  ];
+
 #  systemd.mounts = [{
 #    type = "nfs";
 #    mountConfig = {
@@ -154,10 +159,9 @@
   environment.systemPackages = with pkgs; [
     nfs-utils
     (python3.withPackages (pkgs: with pkgs; [
-	    pyserial
 	    esptool
     ]))
-    esptool
+    pkgs.unstable.esptool
     arduino-cli #Version 1.0.0 doesn't compile with arduino-cli-mode
     mullvad-vpn
   ];

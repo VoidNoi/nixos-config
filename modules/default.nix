@@ -10,6 +10,7 @@
     ./emacs
     ./sway
     ./yazi
+    ./rmpc
     # ./spicetify
     # ./picom
   ];

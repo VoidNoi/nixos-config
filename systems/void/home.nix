@@ -2,7 +2,7 @@
   imports = [
     ../homeConfig.nix
   ];
- 
+
   home.packages = with pkgs; [
     telegram-desktop
     droidcam
@@ -25,5 +25,6 @@
     freecad-wayland
     blender
     davinci-resolve-studio-paid
+    aseprite
   ];
 }
