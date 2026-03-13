@@ -21,6 +21,12 @@
       options = [ "noatime" ];
     };
 
+  fileSystems."/mnt/Almacen" =
+    { device = "/dev/disk/by-uuid/4bf994b7-8f6b-4537-9502-bcf278ce6358";
+      fsType = "ext4";
+      options = [ "noatime" ];
+    };
+
   fileSystems."/boot" =
     { device = "/dev/disk/by-uuid/F9E7-46C2";
       fsType = "vfat";

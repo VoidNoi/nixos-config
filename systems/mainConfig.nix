@@ -24,6 +24,10 @@
     pkgs.openocd
   ];
 
+  networking.firewall.allowedTCPPorts = [
+    51413
+  ];
+
 #  systemd.mounts = [{
 #    type = "nfs";
 #    mountConfig = {
@@ -72,6 +76,7 @@
   nix.gc = {
     automatic = true;
     dates = "weekly";
+    options = "--delete-older-than 7d";
   };
   
   nixpkgs.config.allowUnfree = true;
@@ -140,6 +145,10 @@
           "arduino" = {
 	          path = "/home/${username}/Arduino";
 	          devices = [ deviceName "Server" ];
+          };
+          "memes" = {
+	          path = "/home/${username}/Imagenes/memes";
+	          devices = [ "Phone" ];
           };
 	      };
       };
