@@ -91,15 +91,11 @@ in {
     php
     emmet-ls
     #nur.repos.nltch.spotify-adblock
-    streamrip
     fzf
     trash-cli
-    ripdrag
-    ghidra
-    vpkedit
-    stremio
     alsa-utils
     nixpkgs-review
+    gparted
   ];
 
   home.sessionVariables = {

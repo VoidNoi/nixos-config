@@ -26,5 +26,11 @@
     blender
     davinci-resolve-studio-paid
     aseprite
+    rustmission
+    ripdrag
+    ghidra
+    vpkedit
+    stremio
+    streamrip
   ];
 }
