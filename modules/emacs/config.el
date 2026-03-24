@@ -388,6 +388,7 @@
   (kbd "SPC gg") 'magit-status
   (kbd "SPC af") 'org-ql-find-in-agenda
   (kbd "SPC tv") 'vterm-toggle
+  (kbd "SPC xc") 'projectile-compile-project
   )
 
 (evil-define-key 'normal platformio-mode-map
