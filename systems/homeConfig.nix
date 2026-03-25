@@ -96,6 +96,7 @@ in {
     alsa-utils
     nixpkgs-review
     gparted
+    unstable.electrum
   ];
 
   home.sessionVariables = {

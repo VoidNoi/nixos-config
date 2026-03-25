@@ -22,7 +22,7 @@
     ani-cli
     wineWowPackages.waylandFull
     orca-slicer
-    freecad-wayland
+    unstable.freecad
     blender
     davinci-resolve-studio-paid
     aseprite
