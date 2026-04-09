@@ -7,7 +7,7 @@
 
   programs.rofi = {
     enable = true;
-    package = pkgs.rofi-wayland;
+    package = pkgs.rofi;
     extraConfig = {
       #modi = "run,drun,window";
       icon-theme = "Zafiro-icons-Dark";

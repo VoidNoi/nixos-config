@@ -18,9 +18,9 @@
     extraGroups = [ "networkmanager" "wheel" "dialout" "scanner" "lp" "libvirtd" "kvm" "adbusers" ];
   };
 
-  networking.hosts = {
-    "127.0.0.1" = ["youtube.com www.youtube.com youtu.be m.youtube.com"];
-  };
+  #networking.hosts = {
+    #"127.0.0.1" = ["youtube.com www.youtube.com youtu.be m.youtube.com"];
+  #};
  
   home-manager = {
     extraSpecialArgs = { inherit inputs; };
@@ -41,13 +41,7 @@
       extraPackages = with pkgs; [
         mesa.opencl # Enables Rusticl (OpenCL) support
         rocmPackages.clr.icd
-        amdvlk
-        driversi686Linux.amdvlk
       ];
-    };
-    amdgpu.amdvlk = {
-      enable = true;
-      support32Bit.enable = true;
     };
   };
   
@@ -60,9 +54,9 @@
       enable = true;
       drivers = with pkgs; [ hplip ];
     };
-    udev.packages = [
-      pkgs.android-udev-rules
-    ];
+    #udev.packages = [
+      #pkgs.android-udev-rules
+    #];
   };
   
   programs = {
@@ -91,8 +85,6 @@
       enable = true;
       qemu = {
         swtpm.enable = true;
-        ovmf.enable = true;
-        ovmf.packages = [ pkgs.OVMFFull.fd ];
       };
     };
   };

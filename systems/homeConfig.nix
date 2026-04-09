@@ -38,9 +38,11 @@ in {
 
   programs.git = {
     enable = true;
-    userName = "VoidNoi";
-    userEmail = "voidnoi@proton.me";
-    extraConfig = {
+    settings = {
+      user = {
+        name = "VoidNoi";
+        email = "voidnoi@proton.me";
+      };
       init.defaultBranch = "main";
       #safe.directory = "/etc/nixos";
     };
@@ -81,9 +83,9 @@ in {
     nodePackages.browser-sync
     inetutils
     exiftool
-    librewolf-bin
+    librewolf
     brave
-    qutebrowser
+    #qutebrowser
     nitch
     clang_18
     ffmpeg
