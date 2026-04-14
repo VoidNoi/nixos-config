@@ -9,7 +9,7 @@
       # Add unstable packages as an overlay so that they are available in the
       # configs as `pkgs.unstable.<package-name>`
       unstable = import inputs.nixpkgs-unstable {
-        system = "${prev.system}";
+        system = "${prev.stdenv.hostPlatform.system}";
         config.allowUnfree = true;
       };
       # Adds a modified version of davinci-resolve-studio
