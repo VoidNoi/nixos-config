@@ -71,7 +71,7 @@ in {
     mpv
     gnome-disk-utility
     file-roller
-    nautilus
+    nemo
     unrar
     killall
     lua
