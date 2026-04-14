@@ -29,7 +29,7 @@
     ripdrag
     ghidra
     vpkedit
-    #stremio
+    stremio-linux-shell
     streamrip
   ];
 }
