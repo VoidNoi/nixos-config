@@ -369,6 +369,10 @@
 (evil-define-key 'normal 'global
   (kbd "SPC ws") 'split-window-vertically
   (kbd "SPC wv") 'split-window-horizontally
+  (kbd "SPC w <left>") 'shrink-window-horizontally
+  (kbd "SPC w <right>") 'enlarge-window-horizontally
+  (kbd "SPC w <down>") 'shrink-window
+  (kbd "SPC w <up>") 'enlarge-window
   (kbd "SPC ww") 'other-window
   (kbd "SPC bu") 'ibuffer
   (kbd "SPC wq") 'delete-window-or-kill-emacs
