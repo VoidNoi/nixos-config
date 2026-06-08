@@ -160,7 +160,6 @@
 
   programs = { 
     zsh.enable = true;
-    adb.enable = true; # enable android proper data tethering
   };
   programs.dconf.enable = true;
   users.defaultUserShell = pkgs.zsh;
@@ -173,6 +172,7 @@
     pkgs.unstable.esptool
     arduino-cli #Version 1.0.0 doesn't compile with arduino-cli-mode
     mullvad-vpn
+    android-tools
   ];
 
   fonts.packages = [

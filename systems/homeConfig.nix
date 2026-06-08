@@ -64,7 +64,6 @@ in {
     arduino-ide
     feh
     winetricks
-    pulseaudio
     pavucontrol
     unzip
     p7zip
@@ -80,12 +79,12 @@ in {
     yt-dlp
     gh
     nodejs_22
-    nodePackages.browser-sync
+    browser-sync
     inetutils
     exiftool
     librewolf
     brave
-    #qutebrowser
+    qutebrowser
     nitch
     clang_18
     ffmpeg
