@@ -1,0 +1,15 @@
+diff --git a/src/main.rs b/src/main.rs
+index 3ce3af2..f1c365f 100644
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -74,9 +74,9 @@ fn main() -> ExitCode {
+         server.start(args.dev).expect("Failed to start server");
+     }
+
++    let mut player = Player::new();
+     let tray = Tray::new(config.tray);
+     let mut app = App::new();
+-    let mut player = Player::new();
+
+     let mut event_loop = EventLoop::<UserEvent>::with_user_event()
+         .build()
