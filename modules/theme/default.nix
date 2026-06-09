@@ -37,6 +37,7 @@
       package = pkgs.catppuccin-cursors.macchiatoDark;
       size = 20;
     };
+    gtk4.theme = null;
     theme = {
       name = "catppuccin-macchiato-mauve-standard";
       package = pkgs.catppuccin-gtk.override {
