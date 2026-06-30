@@ -12,13 +12,15 @@
         system = "${prev.stdenv.hostPlatform.system}";
         config.allowUnfree = true;
       };
+      pnpm_10_29_2 = final.pnpm_10;
       # Adds a modified version of davinci-resolve-studio
       davinci-resolve-studio-paid = prev.callPackage ../nixpkgs/davinci-resolve {};
-      stremio-linux-shell = prev.stremio-linux-shell.overrideAttrs (old: {
-        patches = (old.patches or []) ++ [
-          ./stremio.patch
-        ];
-      });
+
+      #stremio-linux-shell = prev.stremio-linux-shell.overrideAttrs (old: {
+        #patches = (old.patches or []) ++ [
+          #./stremio.patch
+        #];
+      #});
     })
   ];
 

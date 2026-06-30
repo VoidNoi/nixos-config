@@ -18,11 +18,13 @@ in {
     enable = true;
     enableZshIntegration = true;
     shellWrapperName = "y";
-    initLua = '' 
-        require("full-border"):setup {
-           -- Available values: ui.Border.PLAIN, ui.Border.ROUNDED
-           type = ui.Border.ROUNDED,                           
-        }
+    initLua =
+      #'' 
+        #require("full-border"):setup {
+           #-- Available values: ui.Border.PLAIN, ui.Border.ROUNDED
+           #type = ui.Border.ROUNDED,                           
+        #}
+''
         require("git"):setup()
          '';
     plugins = {
@@ -46,8 +48,8 @@ in {
     };
     settings = {
       plugin.prepend_fetchers = [
-        { id = "git"; name = "*"; run = "git"; }
-        { id = "git"; name = "*/"; run = "git"; }
+        { url = "*"; run = "git"; group = "git";}
+        { url = "*/"; run = "git"; group = "git";}
       ];
     };
   };
