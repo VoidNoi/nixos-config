@@ -40,7 +40,7 @@ in {
       };
     };
     keymap = {
-      manager.prepend_keymap = [
+      mgr.prepend_keymap = [
         { run = "plugin mount"; on = [ "M" ]; }
         { run = ''shell 'ripdrag "$@" -x 2>/dev/null &' --confirm''; on = [ "<C-n>" ]; }
         { run = "plugin restore"; on = [ "<C-d>" "u" ]; desc = "Restore last deleted files/folders"; }

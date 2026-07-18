@@ -21,7 +21,7 @@
     ani-cli
     unstable.wineWow64Packages.waylandFull
     orca-slicer
-    unstable.freecad
+    freecad
     blender
     #davinci-resolve-studio-paid
     aseprite
@@ -29,7 +29,7 @@
     ripdrag
     ghidra
     vpkedit
-    losange
+    stremio-linux-shell
     streamrip
   ];
 }

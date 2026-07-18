@@ -11,6 +11,9 @@
     ./sway
     ./yazi
     ./rmpc
+    ./niri
+    ./yt-x
+    ./qutebrowser
     # ./spicetify
     # ./picom
   ];

@@ -78,6 +78,11 @@
     dates = "weekly";
     options = "--delete-older-than 7d";
   };
+
+  programs.niri = {
+    enable = true; 
+    useNautilus = false;
+  };
   
   nixpkgs.config.allowUnfree = true;
   nixpkgs.config.allowUnfreePredicate = (pkg: true);

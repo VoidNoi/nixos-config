@@ -37,6 +37,7 @@ in {
       rust-mode
       rjsx-mode
       nginx-mode
+      kdl-mode
       general
       undo-tree
       which-key

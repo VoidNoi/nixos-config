@@ -84,7 +84,6 @@ in {
     exiftool
     librewolf
     brave
-    qutebrowser
     nitch
     clang_18
     ffmpeg
@@ -98,6 +97,12 @@ in {
     nixpkgs-review
     gparted
     unstable.electrum
+    ckdl
+    swaylock
+    xwayland-satellite
+    swaybg
+    quickshell
+    jq
   ];
 
   home.sessionVariables = {

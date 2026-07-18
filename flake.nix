@@ -17,6 +17,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     
+    yt-x = {
+      url = "github:Benexl/yt-x";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
+    
     #hyprland = {
       #url = "github:hyprwm/Hyprland";
       #inputs.nixpkgs.follows = "nixpkgs";
@@ -31,7 +36,7 @@
     };
   };
 
-  outputs = inputs@{ self, nixpkgs, home-manager, sops-nix, /*spicetify-nix,*/ ... }: let
+  outputs = inputs@{ self, nixpkgs, home-manager, sops-nix, yt-x, /*spicetify-nix,*/ ... }: let
     
     NIXCONFIG = "~/nixConfig";
     system = "x86_64-linux";
