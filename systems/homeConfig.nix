@@ -87,7 +87,6 @@ in {
     nitch
     clang_18
     ffmpeg
-    platformio
     php
     emmet-ls
     #nur.repos.nltch.spotify-adblock
@@ -103,6 +102,7 @@ in {
     swaybg
     quickshell
     jq
+    streamrip
   ];
 
   home.sessionVariables = {

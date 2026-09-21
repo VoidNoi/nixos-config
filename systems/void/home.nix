@@ -30,6 +30,5 @@
     ghidra
     vpkedit
     stremio-linux-shell
-    streamrip
   ];
 }
