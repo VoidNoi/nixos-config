@@ -79,7 +79,7 @@ CONFIG_PER_PAGE="30"
 # passed to --cookies-from-browser yt-dlp option
 # Currently supported browsers are: brave, chrome, chromium, edge, firefox, opera, safari, vivaldi, whale
 # NOTE: this option is entirely dependent on what yt-dlp supports
-CONFIG_BROWSER=""
+CONFIG_BROWSER="brave+gnomekeyring"
 
 # Text editor for manual configuration/metadata editing
 # Options: vim, nano, code ... (Default: $EDITOR or vi)

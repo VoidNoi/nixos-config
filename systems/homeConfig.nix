@@ -13,7 +13,8 @@ in {
   home.username = username;
   home.homeDirectory = "/home/${username}";
 
-  xdg.desktopEntries = {
+  #xdg = {
+    #desktopEntries = {
     #arduino-ide = {
       #name = "Arduino IDE";
       #exec = "arduino-ide %U";
@@ -22,7 +23,8 @@ in {
       #type = "Application";
       #comment = "Arduino IDE";
     #};
-  };
+    #};
+  #};
 
   # This value determines the Home Manager release that your configuration is
   # compatible with. This helps avoid breakage when a new Home Manager release
@@ -67,7 +69,6 @@ in {
     pavucontrol
     unzip
     p7zip
-    mpv
     gnome-disk-utility
     file-roller
     nemo
@@ -102,7 +103,9 @@ in {
     xwayland-satellite
     swaybg
     quickshell
-    jq
+    util-linux
+    kodi-wayland
+    tailscale
   ];
 
   home.sessionVariables = {

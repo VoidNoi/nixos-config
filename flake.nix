@@ -36,7 +36,7 @@
     };
   };
 
-  outputs = inputs@{ self, nixpkgs, home-manager, sops-nix, yt-x, /*spicetify-nix,*/ ... }: let
+  outputs = inputs@{ self, nixpkgs, home-manager, sops-nix, /*spicetify-nix,*/ ... }: let
     
     NIXCONFIG = "~/nixConfig";
     system = "x86_64-linux";

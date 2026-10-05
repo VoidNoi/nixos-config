@@ -14,6 +14,7 @@
     ./niri
     ./yt-x
     ./qutebrowser
+    ./mpv
     # ./spicetify
     # ./picom
   ];

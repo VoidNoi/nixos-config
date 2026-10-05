@@ -290,6 +290,11 @@
   (add-hook 'completion-at-point-functions #'cape-elisp-block)
 )
 
+(use-package yasnippet-capf
+  :after cape
+  :config
+  (add-to-list 'completion-at-point-functions #'yasnippet-capf))
+
 (setq-local completion-at-point-functions
   (mapcar #'cape-company-to-capf
     (list #'company-arduino #'company-web #'company-php)))
@@ -457,6 +462,15 @@
   :type 'boolean
   :group 'dashboard)
 
+(use-package recentf
+  :init
+  (setq
+   recentf-max-saved-items 10000
+   recentf-max-menu-items 5000
+   )
+  (recentf-mode 1)
+  (run-at-time nil (* 5 60) 'recentf-save-list)
+)
 (defcustom dashboard-shortmenu-functions
   `((recents   . recentf)
     (bookmarks . bookmark-jump)
