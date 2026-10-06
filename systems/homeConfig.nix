@@ -88,7 +88,6 @@ in {
     nitch
     clang_18
     ffmpeg
-    platformio
     php
     emmet-ls
     #nur.repos.nltch.spotify-adblock
@@ -106,6 +105,8 @@ in {
     util-linux
     kodi-wayland
     tailscale
+    jq
+    streamrip
   ];
 
   home.sessionVariables = {

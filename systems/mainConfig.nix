@@ -20,7 +20,7 @@
   services.rpcbind.enable = true;
 
   services.udev.packages = [ 
-    pkgs.platformio-core
+    pkgs.platformio-core.udev
     pkgs.openocd
   ];
 
@@ -173,11 +173,13 @@
     nfs-utils
     (python3.withPackages (pkgs: with pkgs; [
 	    esptool
+      pyserial
     ]))
     pkgs.unstable.esptool
     arduino-cli #Version 1.0.0 doesn't compile with arduino-cli-mode
     mullvad-vpn
     android-tools
+    platformio
   ];
 
   fonts.packages = [

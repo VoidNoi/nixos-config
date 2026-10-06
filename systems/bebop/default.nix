@@ -19,7 +19,7 @@
   users.users.ed = {
     isNormalUser = true;
     description = "ed";
-    extraGroups = [ "networkmanager" "wheel" "dialout"];
+    extraGroups = [ "networkmanager" "wheel" "dialout" "plugdev"];
     packages = with pkgs; [];
   };
 }
