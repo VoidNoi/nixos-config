@@ -1,4 +1,4 @@
-{pkgs, ... }: {
+{pkgs, inputs, ... }: {
   imports = [
     ../homeConfig.nix
     ../../modules/qutebrowser
