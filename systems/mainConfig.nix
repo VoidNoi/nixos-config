@@ -45,8 +45,6 @@
 #    where = "/mnt/Almacen";
 #  }];
 
-  services.mullvad-vpn.enable = true;
-
   # Set your time zone.
   time.timeZone = "Europe/Madrid";
 
@@ -77,11 +75,6 @@
     automatic = true;
     dates = "weekly";
     options = "--delete-older-than 7d";
-  };
-
-  programs.niri = {
-    enable = true; 
-    useNautilus = false;
   };
   
   nixpkgs.config.allowUnfree = true;
@@ -177,7 +170,6 @@
     ]))
     pkgs.unstable.esptool
     arduino-cli #Version 1.0.0 doesn't compile with arduino-cli-mode
-    mullvad-vpn
     android-tools
     platformio
   ];

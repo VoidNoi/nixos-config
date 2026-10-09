@@ -26,17 +26,13 @@
       #url = "github:hyprwm/Hyprland";
       #inputs.nixpkgs.follows = "nixpkgs";
     #};
-    #spicetify-nix = {
-      #url = "github:Gerg-L/spicetify-nix";
-      #inputs.nixpkgs.follows = "nixpkgs";
-    #};
     nur = {
       url = "github:nix-community/NUR";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
   };
 
-  outputs = inputs@{ self, nixpkgs, home-manager, sops-nix, /*spicetify-nix,*/ ... }: let
+  outputs = inputs@{ self, nixpkgs, home-manager, sops-nix, ... }: let
     
     NIXCONFIG = "~/nixConfig";
     system = "x86_64-linux";
@@ -84,7 +80,6 @@
               };
               inherit NIXCONFIG;
 
-              #inherit spicetify-nix;
             };
             home-manager.users.noi = import ./systems/void/home.nix;
           }
@@ -124,7 +119,6 @@
               };
               inherit NIXCONFIG;
 
-              #inherit spicetify-nix;
             };
             home-manager.users.ed = import ./systems/bebop/home.nix;
           }

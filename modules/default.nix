@@ -10,12 +10,8 @@
     ./emacs
     ./sway
     ./yazi
-    ./rmpc
-    ./niri
-    ./yt-x
-    ./qutebrowser
     ./mpv
-    # ./spicetify
+    #./niri
     # ./picom
   ];
     

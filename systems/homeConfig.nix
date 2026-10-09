@@ -62,10 +62,8 @@ in {
   };
 
   home.packages = with pkgs; [
-    neovim
     arduino-ide
     feh
-    winetricks
     pavucontrol
     unzip
     p7zip
@@ -77,13 +75,11 @@ in {
     lua
     imagemagick
     nix-prefetch-git
-    yt-dlp
     gh
     nodejs_22
     browser-sync
     inetutils
     exiftool
-    librewolf
     brave
     nitch
     clang_18
@@ -92,21 +88,14 @@ in {
     emmet-ls
     #nur.repos.nltch.spotify-adblock
     fzf
-    trash-cli
     alsa-utils
     nixpkgs-review
-    gparted
     unstable.electrum
-    ckdl
     swaylock
     xwayland-satellite
     swaybg
-    quickshell
     util-linux
-    kodi-wayland
     tailscale
-    jq
-    streamrip
   ];
 
   home.sessionVariables = {

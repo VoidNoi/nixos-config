@@ -1,6 +1,9 @@
 {pkgs, ... }: {
   imports = [
     ../homeConfig.nix
+    ../../modules/qutebrowser
+    ../../modules/rmpc
+    ../../modules/yt-x
   ];
 
   home.packages = with pkgs; [
@@ -30,5 +33,11 @@
     ghidra
     vpkedit
     stremio-linux-shell
+    kodi-wayland
+    librewolf
+    yt-dlp
+    winetricks
+    neovim
+    inputs.yt-x.packages."${stdenv.hostPlatform.system}".default
   ];
 }

@@ -10,6 +10,12 @@
       ./hardware-configuration.nix
     ];
 
+  home-manager = {
+    users = {
+      "ed" = import ./home.nix;
+    };
+  };
+
   services.mysql = {
     enable = true;
     package = pkgs.mariadb;
