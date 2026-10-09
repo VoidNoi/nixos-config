@@ -16,6 +16,7 @@ let
 in {
   programs.yazi = {
     enable = true;
+    package = pkgs.unstable.yazi;
     enableZshIntegration = true;
     shellWrapperName = "y";
     initLua =
@@ -28,7 +29,6 @@ in {
         require("git"):setup()
          '';
     plugins = {
-      mount = "${yazi-plugins}/mount.yazi";
       full-border = "${yazi-plugins}/full-border.yazi";
       jump-to-char = "${yazi-plugins}/jump-to-char.yazi";
       git = "${yazi-plugins}/git.yazi";
@@ -38,12 +38,24 @@ in {
         rev = "master";
         hash = "sha256-DPud1Mfagl2z490f5L69ZPnZmVCa0ROXtFeDbEegBBU=";
       };
+      compress = pkgs.fetchFromGitHub {
+        owner = "KKV9";
+        repo = "compress.yazi";
+        rev = "main";
+        hash = "sha256-9cdA8D/TtwHcLqrtoyIixA0YJmTs+c8FSNrjxp8CYI0=";
+      };
+      
     };
     keymap = {
       mgr.prepend_keymap = [
-        { run = "plugin mount"; on = [ "M" ]; }
         { run = ''shell 'ripdrag "$@" -x 2>/dev/null &' --confirm''; on = [ "<C-n>" ]; }
         { run = "plugin restore"; on = [ "<C-d>" "u" ]; desc = "Restore last deleted files/folders"; }
+
+        { run = "plugin compress"; on = [ "c" "a" "a" ]; desc= "Archive selected files"; }
+        { run = "plugin compress -p"; on = [ "c" "a" "p" ]; desc= "Archive selected files (password)"; }
+        { run = "plugin compress -ph"; on = [ "c" "a" "h" ]; desc= "Archive selected files (password+header)"; }
+        { run = "plugin compress -l"; on = [ "c" "a" "l" ]; desc= "Archive selected files (compression level)"; }
+        { run = "plugin compress -phl"; on = [ "c" "a" "u" ]; desc= "Archive selected files (password+header+level)"; }
       ];
     };
     settings = {
