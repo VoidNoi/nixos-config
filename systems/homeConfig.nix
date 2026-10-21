@@ -83,8 +83,7 @@ in {
     brave
     nitch
     clang_18
-    ffmpeg
-    php
+    unstable.ffmpeg
     emmet-ls
     #nur.repos.nltch.spotify-adblock
     fzf

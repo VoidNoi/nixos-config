@@ -51,11 +51,10 @@ in {
       cp="cp -i";
       mv="mv -i";
       rm="rm -i";
-      emacs="emacsclient -c -a 'emacs'";
+      #emacs="emacsclient -c -a 'emacs'";
+      emacs="emacsclient -nw";
       kicad="GTK_THEME=Arc-Darker kicad";
       
-      pimaster="ssh pi@192.168.1.144";
-      pinode="ssh pi@192.168.1.145";
       restart="systemctl --user restart";
       nixconf="cd ~/nixConfig/";
       rebuild="sudo nixos-rebuild switch --flake \"$HOME/nixConfig/#${hostname}\"";
