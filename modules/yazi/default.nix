@@ -48,7 +48,7 @@ in {
     };
     keymap = {
       mgr.prepend_keymap = [
-        { run = ''shell 'ripdrag "$@" -x 2>/dev/null &' --confirm''; on = [ "<C-n>" ]; }
+        { run = ''shell -- ripdrag %s -x 2>/dev/null &''; on = [ "<C-n>" ]; desc = "Drag and drop the selected file"; }
         { run = "plugin restore"; on = [ "<C-d>" "u" ]; desc = "Restore last deleted files/folders"; }
 
         { run = "plugin compress"; on = [ "c" "a" "a" ]; desc= "Archive selected files"; }
