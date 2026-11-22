@@ -43,7 +43,7 @@ in {
     ];
 
     shellAliases = {
-      ls = "exa --color=auto --icons";
+      ls = "exa --color=auto --icons=auto";
       grep="grep --color=auto";
       egrep="egrep --color=auto";
       fgrep="fgrep --color=auto";
@@ -58,6 +58,7 @@ in {
       restart="systemctl --user restart";
       nixconf="cd ~/nixConfig/";
       rebuild="sudo nixos-rebuild switch --flake \"$HOME/nixConfig/#${hostname}\"";
+      ytd="yt-dlp -f bestvideo+bestaudio -t mp4 --embed-subs --embed-thumbnail";
     };
     initContent = ''
       source ${./penguin-prompt.zsh-theme}

@@ -104,6 +104,7 @@ in {
       in lib.mkOptionDefault {
         "${modifier}+w" = "exec brave";
         "${modifier}+n" = "exec nemo";
+        "${modifier}+y" = "exec kitty -e yazi";
         "${modifier}+d" = "exec rofi -show drun -show-icons";
         "${modifier}+Return" = "exec kitty";
         "${modifier}+Shift+p" = "exec grim -l 0 -g \"$(slurp)\"";

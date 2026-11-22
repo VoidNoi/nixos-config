@@ -29,6 +29,11 @@
     };
   };
 
+  networking.firewall.allowedTCPPorts = [
+    51413
+    56345
+  ];
+
   hardware.sane = {
     enable = true;
     extraBackends = [ pkgs.hplipWithPlugin ];

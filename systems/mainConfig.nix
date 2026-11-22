@@ -24,10 +24,6 @@
     pkgs.openocd
   ];
 
-  networking.firewall.allowedTCPPorts = [
-    51413
-  ];
-
 #  systemd.mounts = [{
 #    type = "nfs";
 #    mountConfig = {

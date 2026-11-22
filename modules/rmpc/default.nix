@@ -19,6 +19,7 @@
     enable = true;
     musicDirectory = "~/Music";
     extraConfig = ''
+      auto_update "yes"
       audio_output {
         type "pipewire"
         name "My PipeWire Output"
