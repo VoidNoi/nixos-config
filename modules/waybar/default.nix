@@ -119,7 +119,8 @@
 		        "paused" = " ";
 		        "playing" = " ";
 	        };
-          on-click = "rmpc togglepause";
+          on-click = "kitty -e rmpc";
+          on-click-right = "rmpc togglepause";
         };
 
 	      "custom/spotify" = {
