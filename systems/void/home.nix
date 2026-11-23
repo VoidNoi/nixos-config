@@ -39,5 +39,9 @@
     winetricks
     neovim
     inputs.yt-x.packages."${stdenv.hostPlatform.system}".default
+    nicotine-plus
+    imsprog
+    unstable.flashrom
+    jq
   ];
 }

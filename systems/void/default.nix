@@ -50,9 +50,23 @@
     };
   };
   
-  systemd.tmpfiles.rules = [
+  systemd = {
+    tmpfiles.rules = [
     "L+    /opt/rocm/hip   -    -    -     -    ${pkgs.rocmPackages.clr}"
-  ];
+    ];
+
+    services.nicotine-daemon = {
+      description = "Nicotine Daemon";
+      serviceConfig = {
+        Type = "simple";
+        ExecStart = "${pkgs.nicotine-plus}/bin/nicotine -n";
+        ExecStop = "pkill nicotine";
+        Restart = "on-failure";
+      };
+      wantedBy = [ "default.target" ];
+    };
+    services.nicotine-daemon.enable = true;
+  };
 
   services = {
     printing = {
