@@ -82,6 +82,7 @@ in {
       vterm
       vterm-toggle
       simple-httpd
+      envrc
     ];
   };
   

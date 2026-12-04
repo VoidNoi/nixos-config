@@ -95,6 +95,7 @@ in {
     swaybg
     util-linux
     tailscale
+    direnv
   ];
 
   home.sessionVariables = {

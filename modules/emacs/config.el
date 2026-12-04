@@ -814,4 +814,8 @@ Possible values for list-type are: `recents', `bookmarks', `projects',
     (let ((first-char (substring string nil 1))
           (rest-str   (substring string 1)))
       (concat (capitalize first-char) rest-str))))
+
+(use-package envrc
+  :hook (after-init . envrc-global-mode))
+  (setq envrc-async t)
 )
