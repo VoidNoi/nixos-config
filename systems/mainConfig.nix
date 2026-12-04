@@ -140,6 +140,10 @@
 	          path = "/home/${username}/Arduino";
 	          devices = [ deviceName "Server" ];
           };
+          "general" = {
+	          path = "/home/${username}/sync";
+	          devices = [ "Phone" deviceName "Server"];
+          };
           "memes" = {
 	          path = "/home/${username}/Imagenes/memes";
 	          devices = [ "Phone" ];
