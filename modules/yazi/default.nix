@@ -11,7 +11,7 @@ let
     owner = "yazi-rs";
     repo = "plugins";
     rev = "main";
-    hash ="sha256-Nz6AvWAiwdmH2HJ2vA3rMfbDDHSkXG20Ml6vc5yrjRM=";
+    hash ="sha256-kbK+i5d97iKc3IavyLqWlTaO4ZiaVBZpmPBqgx0Q+Qk=";
   };
 in {
   programs.yazi = {
