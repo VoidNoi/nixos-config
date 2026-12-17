@@ -68,6 +68,7 @@ in {
         { run = "plugin compress -ph"; on = [ "c" "a" "h" ]; desc= "Archive selected files (password+header)"; }
         { run = "plugin compress -l"; on = [ "c" "a" "l" ]; desc= "Archive selected files (compression level)"; }
         { run = "plugin compress -phl"; on = [ "c" "a" "u" ]; desc= "Archive selected files (password+header+level)"; }
+        { run = "plugin custom-shell -- custom zsh 'yt-dlp -f bestvideo+bestaudio -t mp4 --embed-subs --embed-thumbnail --embed-chapters $(wl-paste)'"; on = [ "'" "d" ]; desc= "Download the video in your clipboard with the best quality"; }
         { run = "plugin custom-shell zsh"; on = [ "'" ":" ]; desc= "custom-shell as default"; }
       ];
     };

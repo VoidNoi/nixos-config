@@ -417,7 +417,7 @@
 
 (use-package vterm
   :config
-  (setq shell-file-name "/bin/sh"
+  (setq shell-file-name "/run/current-system/sw/bin/zsh"
         vterm-max-scrollback 5000)
   (with-eval-after-load 'evil
     (evil-set-initial-state 'vterm-mode 'insert)))
