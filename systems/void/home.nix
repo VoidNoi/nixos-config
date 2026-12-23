@@ -6,6 +6,11 @@
     ../../modules/yt-x
   ];
 
+  # Home Manager needs a bit of information about you and the paths it should
+  # manage.
+  home.username = "noi";
+  home.homeDirectory = "/home/noi";
+  
   home.packages = with pkgs; [
     telegram-desktop
     droidcam

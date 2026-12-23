@@ -1,13 +1,13 @@
-{ config, inputs, pkgs, hostname, username, deviceName, devices, ... }:
+{ config, inputs, pkgs, lib, deviceName, devices, ... }:
+with lib;
 {
   imports =
     [
       ../modules/nix-ld/default.nix
       ../modules/overlays
       inputs.home-manager.nixosModules.default
+      ./variables.nix
     ];
-
-  networking.hostName = hostname;
 
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
@@ -108,47 +108,7 @@
       settings = {
         default_session = {
           command = "${pkgs.tuigreet}/bin/tuigreet --time --cmd sway";
-          user = username;
         };
-      };
-    };
-
-    syncthing = {
-      enable = true;
-      user = username;
-      configDir = "/home/${username}/.config/syncthing"; 
-      settings = {
-        devices = devices;
-	      folders = {
-	        "org" = {
-	          path = "/home/${username}/org";
-	          devices = [ "Phone" deviceName "Server" ];
-	        };
-	        "scripts" = {
-	          path = "/home/${username}/scripts";
-	          devices = [ deviceName "Server" ];
-	        };
-          "snippets" = {
-	          path = "/home/${username}/snippets";
-	          devices = [ deviceName "Server" ];
-          };
-          "code" = {
-	          path = "/home/${username}/Code";
-	          devices = [ deviceName "Server" ];
-          };
-          "arduino" = {
-	          path = "/home/${username}/Arduino";
-	          devices = [ deviceName "Server" ];
-          };
-          "general" = {
-	          path = "/home/${username}/sync";
-	          devices = [ "Phone" deviceName "Server"];
-          };
-          "memes" = {
-	          path = "/home/${username}/Imagenes/memes";
-	          devices = [ "Phone" ];
-          };
-	      };
       };
     };
   };

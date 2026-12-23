@@ -79,9 +79,9 @@ in {
     spice-gtk
     spice-vdagent
     spice-protocol
-    win-virtio
+    virtio-win
     win-spice
-    gnome.adwaita-icon-theme
+    adwaita-icon-theme
   ];
  
   #environment.etc = {

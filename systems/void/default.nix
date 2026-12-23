@@ -1,4 +1,4 @@
-{ config, pkgs, inputs, ... }:
+{ config, pkgs, inputs, variables, ... }:
 {
   imports =
     [ # Include the results of the hardware scan.
@@ -7,10 +7,15 @@
       #./vfio/vfio.nix
     ];
 
+  variables.user = "noi";
+  variables.host = "void";
+  
   # Bootloader.
   boot.extraModulePackages = with config.boot.kernelPackages; [v4l2loopback];
   boot.kernelModules = [ "v4l2loopback" "kvm-amd" "vfio-pci" ];
  
+  networking.hostName = variables.host;
+  
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.noi = {
     isNormalUser = true;
@@ -18,6 +23,7 @@
     extraGroups = [ "networkmanager" "wheel" "dialout" "scanner" "lp" "libvirtd" "kvm" "adbusers" ];
   };
 
+  #Disable youtube
   #networking.hosts = {
     #"127.0.0.1" = ["youtube.com www.youtube.com youtu.be m.youtube.com"];
   #};
@@ -72,6 +78,49 @@
     printing = {
       enable = true;
       drivers = with pkgs; [ hplip ];
+    };
+    
+    syncthing = {
+      enable = true;
+      user = "noi";
+      configDir = "/home/noi/.config/syncthing/"; 
+      settings = {
+        devices = {
+          "Bebop" = { id = "TFQD2FE-DKNMTQY-3KI2D4U-3XAALVL-GPNKQ7P-77AW5IG-5TONBDS-P7LZAQ7"; };
+	        "Phone" = { id = "RGAOA3L-QRYHFX2-2HCDGQ3-FYNDRGG-37LDHF3-WGHX5GQ-3QSGN2Y-E6L54A2"; };
+         	"Server" = { id = "CGGL4SE-SCIKOUA-UCHD5X5-TCUTHZG-W5JOMEV-7RW5YTD-KYNTRJK-HVKJAAE"; };
+        };
+	      folders = {
+	        "org" = {
+	          path = "/home/noi/org";
+	          devices = [ "Phone" "Bebop" "Server" ];
+	        };
+	        "scripts" = {
+	          path = "/home/noi/scripts";
+	          devices = [ "Bebop" "Server" ];
+	        };
+          "snippets" = {
+	          path = "/home/noi/snippets";
+	          devices = [ "Bebop" "Server" ];
+          };
+          "code" = {
+	          path = "/home/noi/Code";
+	          devices = [ "Bebop" "Server" ];
+          };
+          "arduino" = {
+	          path = "/home/noi/Arduino";
+	          devices = [ "Bebop" "Server" ];
+          };
+          "general" = {
+	          path = "/home/noi/sync";
+	          devices = [ "Phone" "Bebop" "Server"];
+          };
+          "memes" = {
+	          path = "/home/noi/Imagenes/memes";
+	          devices = [ "Phone" ];
+          };
+	      };
+      };
     };
     #udev.packages = [
       #pkgs.android-udev-rules

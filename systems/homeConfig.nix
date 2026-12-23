@@ -1,4 +1,4 @@
-{config, pkgs, inputs, username, ... }: let
+{config, pkgs, inputs, ... }: let
 
   inherit (config.lib.file) mkOutOfStoreSymlink;
 
@@ -6,13 +6,9 @@ in {
 
   imports = [ 
     ../modules
+    ./variables.nix
   ];
   
-  # Home Manager needs a bit of information about you and the paths it should
-  # manage.
-  home.username = username;
-  home.homeDirectory = "/home/${username}";
-
   #xdg = {
     #desktopEntries = {
     #arduino-ide = {

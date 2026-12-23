@@ -39,35 +39,23 @@
   outputs = inputs@{ self, nixpkgs, home-manager, ... }: let
     
     NIXCONFIG = "~/nixConfig";
-    system = "x86_64-linux";
 
   in {
     
     nixosConfigurations = {
-      void = nixpkgs.lib.nixosSystem {
-        inherit system;
+      void = inputs.nixpkgs.lib.nixosSystem {
         specialArgs = {
-          hostname = "void";
-          username = "noi";
-          deviceName = "Bebop";
-          devices = {
-            "Bebop" = { id = "TFQD2FE-DKNMTQY-3KI2D4U-3XAALVL-GPNKQ7P-77AW5IG-5TONBDS-P7LZAQ7"; };
-	          "Phone" = { id = "RGAOA3L-QRYHFX2-2HCDGQ3-FYNDRGG-37LDHF3-WGHX5GQ-3QSGN2Y-E6L54A2"; };
-         	  "Server" = { id = "CGGL4SE-SCIKOUA-UCHD5X5-TCUTHZG-W5JOMEV-7RW5YTD-KYNTRJK-HVKJAAE"; };
-          };
-
           inherit inputs;
         };
         modules = [
           ./systems/void
           ./systems/mainConfig.nix
+          { nixpkgs.hostPlatform = "x86_64-linux"; }
 	        home-manager.nixosModules.home-manager
 	        {
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
             home-manager.extraSpecialArgs = {
-              username = "noi";
-              hostname = "void";
               monitors = {
                 HDMI-A-1 = {
                   mode = "1920x1080@60Hz";
@@ -89,30 +77,19 @@
         ];
       };
       bebop = nixpkgs.lib.nixosSystem {
-        inherit system;
         specialArgs = {
-          hostname = "bebop";
-          username = "ed";
-          deviceName = "Void";
-          devices = {
-            "Void" = { id = "KYNSLHY-UD4VK7V-DBEYRZN-5DHHLCK-J2MYS27-I4Q7DJE-NZ55XBV-BLZLEQX"; };
-	          "Phone" = { id = "RGAOA3L-QRYHFX2-2HCDGQ3-FYNDRGG-37LDHF3-WGHX5GQ-3QSGN2Y-E6L54A2"; };
-	          "Server" = { id = "CGGL4SE-SCIKOUA-UCHD5X5-TCUTHZG-W5JOMEV-7RW5YTD-KYNTRJK-HVKJAAE"; };
-          };
-
           inherit inputs;
         };
         modules = [
           ./systems/bebop
           ./systems/mainConfig.nix
-
+          { nixpkgs.hostPlatform = "x86_64-linux"; }
+          
 	        home-manager.nixosModules.home-manager
 	        {
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
             home-manager.extraSpecialArgs = {
-              username = "ed";
-              hostname = "bebop";
               monitors = {
                 LVDS-1 = {
                   mode = "1600x900";
