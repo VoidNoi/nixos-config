@@ -1,16 +1,22 @@
-{pkgs, ...}:
+{pkgs, userConfig, ...}:
 {
   imports =
     [
       ./hardware-configuration.nix
     ];
 
-  boot.loader.grub.enable = true;
+  boot.loader.grub = {
+    enable = true;
+    device = "/dev/sda";
+  };
   
   users.users.riko = {
     isNormalUser = true;
     extraGroups = [ "wheel" ];
   };
+
+  userConfig.user = "riko";
+  userConfig.host = "railjack";
 
   #Uncomment after it's confirmed working with user riko
   #users.mutableUsers = false;
@@ -19,7 +25,7 @@
     vim
     wget
     curl
-    nvim
+    neovim
     git
   ];
 

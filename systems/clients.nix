@@ -9,6 +9,10 @@
   networking.networkmanager.enable = true;
   networking.nameservers = [ "45.148.31.10" "9.9.9.9" ];
 
+  # Bootloader.
+  boot.loader.systemd-boot.enable = true;
+  boot.loader.efi.canTouchEfiVariables = true;
+
   systemd.services.NetworkManager-wait-online.wantedBy = pkgs.lib.mkForce []; # Normally ["network-online.target"]
 #  systemd.mounts = [{
 #    type = "nfs";

@@ -9,10 +9,6 @@ with lib;
 
   networking.hostName = userConfig.host;
 
-  # Bootloader.
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
-
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   services.rpcbind.enable = true;
