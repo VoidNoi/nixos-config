@@ -1,4 +1,4 @@
-{ pkgs, inputs, variables, ...}: let
+{ pkgs, inputs, userConfig, ...}: let
   history = 1000000;
 
 in {
@@ -7,7 +7,7 @@ in {
     enableCompletion = true;
 
     history = {
-      path = "/home/${variables.user}/.zsh_history";
+      path = "/home/${userConfig.user}/.zsh_history";
       save = history;
       size = history;
     };
@@ -57,7 +57,7 @@ in {
       
       restart="systemctl --user restart";
       nixconf="cd ~/nixConfig/";
-      rebuild="sudo nixos-rebuild switch --flake \"$HOME/nixConfig/#${variables.host}\"";
+      rebuild="sudo nixos-rebuild switch --flake \"$HOME/nixConfig/#${userConfig.host}\"";
       ytd="yt-dlp -f bestvideo+bestaudio -t mp4 --embed-subs --embed-thumbnail";
     };
     initContent = ''

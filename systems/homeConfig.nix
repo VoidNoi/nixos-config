@@ -5,32 +5,9 @@
 in {
 
   imports = [ 
-    ../modules
-    ./variables.nix
+    #../modules
   ];
   
-  #xdg = {
-    #desktopEntries = {
-    #arduino-ide = {
-      #name = "Arduino IDE";
-      #exec = "arduino-ide %U";
-      #icon = "arduino-ide";
-      #terminal = false;
-      #type = "Application";
-      #comment = "Arduino IDE";
-    #};
-    #};
-  #};
-
-  # This value determines the Home Manager release that your configuration is
-  # compatible with. This helps avoid breakage when a new Home Manager release
-  # introduces backwards incompatible changes.
-  #
-  # You should not change this value, even if you update Home Manager. If you do
-  # want to update the value, then make sure to first check the Home Manager
-  # release notes.
-  home.stateVersion = "23.11"; # Please read the comment before changing.
-
   # The home.packages option allows you to install Nix packages into your
   # environment.
 
@@ -46,61 +23,18 @@ in {
     };
   };
 
-  services.wlsunset = {
-    enable = true;
-    systemdTarget = "graphical-session.target";
-    #temperature = {
-    #  day = 5000;
-    #  night = 4000;
-    #};
-    sunrise = "07:00";
-    sunset = "21:00";
-  };
-
   home.packages = with pkgs; [
-    arduino-ide
-    feh
-    pavucontrol
-    unzip
-    p7zip
-    gnome-disk-utility
-    file-roller
-    nemo
-    unrar
-    killall
-    lua
-    imagemagick
-    nix-prefetch-git
-    gh
-    nodejs_22
-    browser-sync
-    inetutils
-    exiftool
-    brave
-    nitch
-    clang_18
-    unstable.ffmpeg
-    emmet-ls
-    #nur.repos.nltch.spotify-adblock
-    fzf
-    alsa-utils
-    nixpkgs-review
-    unstable.electrum
-    swaylock
-    xwayland-satellite
-    swaybg
-    util-linux
-    tailscale
-    direnv
   ];
-
-  home.sessionVariables = {
-    EDITOR = "emacsclient -c -a 'emacs'";
-    BROWSER = "brave";
-    TERMINAL = "kitty";
-    NIXCONFIG = "~/nixConfig";
-  };
 
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
+
+  # This value determines the Home Manager release that your configuration is
+  # compatible with. This helps avoid breakage when a new Home Manager release
+  # introduces backwards incompatible changes.
+  #
+  # You should not change this value, even if you update Home Manager. If you do
+  # want to update the value, then make sure to first check the Home Manager
+  # release notes.
+  home.stateVersion = "23.11"; # Please read the comment before changing.
 }

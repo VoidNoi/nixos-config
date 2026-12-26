@@ -1,24 +1,26 @@
-# Edit this configuration file to define what should be installed on
-# your system.  Help is available in the configuration.nix(5) man page
-# and in the NixOS manual (accessible by running ‘nixos-help’).
-
-{ config, pkgs, variables, ... }:
+{ config, pkgs, userConfig, ... }:
 
 {
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
+      ../clients.nix
     ];
-  variables.user = "ed";
-  variables.host = "bebop";
-
+  userConfig.user = "ed";
+  userConfig.host = "bebop";
+  userConfig.monitors = {
+    LVDS-1 = {
+      mode = "1600x900";
+      pos = "0 0";
+      bg = "${userConfig.nixPath}/modules/sway/wallpaper.png fill";
+    }; 
+  };
+  
   home-manager = {
     users = {
       "ed" = import ./home.nix;
     };
   };
-
-  networking.hostName = "bebop";
 
   services = {
     mysql = {
@@ -29,13 +31,9 @@
     syncthing = {
       enable = true;
       user = "ed";
-      configDir = "~/.config/syncthing/";
+      configDir = "/home/ed/.config/syncthing/"; 
       settings = {
-        devices = {
-          "Void" = { id = "KYNSLHY-UD4VK7V-DBEYRZN-5DHHLCK-J2MYS27-I4Q7DJE-NZ55XBV-BLZLEQX"; };
-	        "Phone" = { id = "RGAOA3L-QRYHFX2-2HCDGQ3-FYNDRGG-37LDHF3-WGHX5GQ-3QSGN2Y-E6L54A2"; };
-	        "Server" = { id = "CGGL4SE-SCIKOUA-UCHD5X5-TCUTHZG-W5JOMEV-7RW5YTD-KYNTRJK-HVKJAAE"; };
-        };
+        devices = userConfig.syncDevices;
 	      folders = {
 	        "org" = {
 	          path = "/home/ed/org";
@@ -77,4 +75,12 @@
     extraGroups = [ "networkmanager" "wheel" "dialout" "plugdev"];
     packages = with pkgs; [];
   };
+
+  # This value determines the NixOS release from which the default
+  # settings for stateful data, like file locations and database versions
+  # on your system were taken. It‘s perfectly fine and recommended to leave
+  # this value at the release version of the first install of this system.
+  # Before changing this value read the documentation for this option
+  # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
+  system.stateVersion = "24.05"; # Did you read the comment?
 }

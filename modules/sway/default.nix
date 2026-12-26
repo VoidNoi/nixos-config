@@ -1,6 +1,5 @@
-{ pkgs, NIXCONFIG, config, lib, monitors, ... }: let
-  swayPath = "${NIXCONFIG}/modules/sway";
-in {
+{ pkgs, config, lib, userConfig, ... }:
+{
 
   home.packages = with pkgs; [
     libnotify
@@ -61,7 +60,7 @@ in {
         }
       ];
       
-      output = monitors;
+      output = userConfig.monitors;
         
       window = {
         titlebar = false;
@@ -112,7 +111,7 @@ in {
         "${modifier}+c" = "kill";
         "${modifier}+Shift+c" = "reload";
         "${modifier}+Shift+r" = "restart";
-        "${modifier}+Shift+e" = "exec ${NIXCONFIG}/scripts/powermenu";
+        "${modifier}+Shift+e" = "exec ${userConfig.nixPath}/scripts/powermenu";
         
         "${modifier}+space" = "focus mode_toggle";
         "${modifier}+Shift+space" = "floating toggle";

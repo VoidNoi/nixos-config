@@ -4,6 +4,17 @@
     ../../modules/qutebrowser
     ../../modules/rmpc
     ../../modules/yt-x
+    ../../modules/dunst
+    ../../modules/emacs
+    ../../modules/zsh
+    ../../modules/kitty
+    ../../modules/mpv
+    ../../modules/rofi
+    ../../modules/sway
+    ../../modules/theme
+    ../../modules/yazi
+    ../../modules/waybar
+    ../../modules/wlsunset
   ];
 
   # Home Manager needs a bit of information about you and the paths it should
@@ -13,32 +24,24 @@
   
   home.packages = with pkgs; [
     telegram-desktop
-    droidcam
     gimp
     tor-browser
     transmission_4-gtk
     protontricks
     revanced-cli
-    element-desktop
-    geteltorito
-    ddrescue
     lutris
     prismlauncher
     vesktop
     kicad-small
-    ani-cli
     unstable.wineWow64Packages.waylandFull
     orca-slicer
     freecad
     blender
     #davinci-resolve-studio-paid
-    aseprite
     rustmission
     ripdrag
     ghidra
-    vpkedit
     stremio-linux-shell
-    kodi-wayland
     librewolf
     yt-dlp
     winetricks
@@ -47,6 +50,12 @@
     nicotine-plus
     imsprog
     unstable.flashrom
-    jq
   ];
+
+  home.sessionVariables = {
+    EDITOR = "emacsclient -c -a 'emacs'";
+    BROWSER = "brave";
+    TERMINAL = "kitty";
+    NIXPATH = "~/nixConfig";
+  };
 }

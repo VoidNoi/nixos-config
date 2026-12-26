@@ -11,6 +11,7 @@
     ./sway
     ./yazi
     ./mpv
+    ./wlsunset
     #./niri
     # ./picom
   ];

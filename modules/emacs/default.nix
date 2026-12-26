@@ -1,6 +1,6 @@
-{ pkgs, NIXCONFIG, ... }: let
+{ pkgs, userConfig, ... }: let
 
-  emacsPath = "${NIXCONFIG}/modules/emacs";
+  emacsPath = "${userConfig.nixPath}/modules/emacs";
     
 in {
 

@@ -1,21 +1,35 @@
-{ config, pkgs, inputs, variables, ... }:
+{ config, pkgs, inputs, userConfig, ... }:
 {
   imports =
     [ # Include the results of the hardware scan.
+      ../variables.nix
       ./hardware-configuration.nix
       ../../modules/podman
+      ../clients.nix
       #./vfio/vfio.nix
     ];
 
-  variables.user = "noi";
-  variables.host = "void";
+  userConfig.user = "noi";
+  userConfig.host = "void";
+  userConfig.monitors = {
+    HDMI-A-1 = {
+      mode = "1920x1080@60Hz";
+      pos = "1920 0";
+      bg = "${userConfig.nixPath}/modules/sway/wallpaper.png fill";
+    };
+    
+    HDMI-A-2 = {
+      mode = "1920x1080@60Hz";
+      pos = "0 0";
+      bg = "${userConfig.nixPath}/modules/sway/wallpaper.png fill";
+    };
+  };
+  
   
   # Bootloader.
   boot.extraModulePackages = with config.boot.kernelPackages; [v4l2loopback];
   boot.kernelModules = [ "v4l2loopback" "kvm-amd" "vfio-pci" ];
  
-  networking.hostName = variables.host;
-  
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.noi = {
     isNormalUser = true;
@@ -29,7 +43,7 @@
   #};
  
   home-manager = {
-    extraSpecialArgs = { inherit inputs; };
+    extraSpecialArgs = { inherit inputs userConfig; };
     users = {
       "noi" = import ./home.nix;
     };
@@ -60,18 +74,6 @@
     tmpfiles.rules = [
     "L+    /opt/rocm/hip   -    -    -     -    ${pkgs.rocmPackages.clr}"
     ];
-
-    services.nicotine-daemon = {
-      description = "Nicotine Daemon";
-      serviceConfig = {
-        Type = "simple";
-        ExecStart = "${pkgs.nicotine-plus}/bin/nicotine -n";
-        ExecStop = "pkill nicotine";
-        Restart = "on-failure";
-      };
-      wantedBy = [ "default.target" ];
-    };
-    services.nicotine-daemon.enable = true;
   };
 
   services = {
@@ -85,11 +87,7 @@
       user = "noi";
       configDir = "/home/noi/.config/syncthing/"; 
       settings = {
-        devices = {
-          "Bebop" = { id = "TFQD2FE-DKNMTQY-3KI2D4U-3XAALVL-GPNKQ7P-77AW5IG-5TONBDS-P7LZAQ7"; };
-	        "Phone" = { id = "RGAOA3L-QRYHFX2-2HCDGQ3-FYNDRGG-37LDHF3-WGHX5GQ-3QSGN2Y-E6L54A2"; };
-         	"Server" = { id = "CGGL4SE-SCIKOUA-UCHD5X5-TCUTHZG-W5JOMEV-7RW5YTD-KYNTRJK-HVKJAAE"; };
-        };
+        devices = userConfig.syncDevices;
 	      folders = {
 	        "org" = {
 	          path = "/home/noi/org";
@@ -140,8 +138,6 @@
     system-config-printer.enable = true;
   };
 
-  users.defaultUserShell = pkgs.zsh; 
-
   environment.systemPackages = with pkgs; [
     virt-manager
     v4l-utils
@@ -169,12 +165,13 @@
     RUSTICL_ENABLE= "amdgpu,amdgpu-pro,radv,radeon,radeonsi";
     DRI_PRIME= 1;
   };
+
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions
   # on your system were taken. It‘s perfectly fine and recommended to leave
   # this value at the release version of the first install of this system.
   # Before changing this value read the documentation for this option
   # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
-  #system.stateVersion = "23.11"; # Did you read the comment?
+  system.stateVersion = "24.05"; # Did you read the comment?
 
 }
