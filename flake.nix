@@ -71,6 +71,16 @@
           }
         ];
       };
+      railjack = nixpkgs.lib.nixosSystem {
+        specialArgs = {
+          inherit inputs;
+        };
+        modules = [
+          ./systems/railjack
+          ./systems/mainConfig.nix
+          { nixpkgs.hostPlatform = "x86_64-linux"; }
+        ];
+      };
     };
   };
 }

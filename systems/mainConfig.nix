@@ -5,7 +5,6 @@ with lib;
     [
       ./variables.nix
       ../modules/overlays
-      inputs.home-manager.nixosModules.default
     ];
 
   networking.hostName = userConfig.host;

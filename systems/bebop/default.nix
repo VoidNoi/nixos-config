@@ -5,6 +5,7 @@
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
       ../clients.nix
+      inputs.home-manager.nixosModules.default
     ];
   userConfig.user = "ed";
   userConfig.host = "bebop";

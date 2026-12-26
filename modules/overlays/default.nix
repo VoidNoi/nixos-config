@@ -1,6 +1,5 @@
 { inputs, pkgs, ... }:
 {
-  
   nixpkgs.overlays = [
     inputs.nur.overlays.default
     (import inputs.emacs-overlay)

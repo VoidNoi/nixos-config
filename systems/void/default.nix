@@ -6,6 +6,7 @@
       ./hardware-configuration.nix
       ../../modules/podman
       ../clients.nix
+      inputs.home-manager.nixosModules.default
       #./vfio/vfio.nix
     ];
 
