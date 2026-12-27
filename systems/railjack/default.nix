@@ -13,13 +13,13 @@
   users.users.riko = {
     isNormalUser = true;
     extraGroups = [ "wheel" ];
+    openssh.authorizedKeys.keys = [
+"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJV1Onq5b+Qe6sie/EXFneJxfJX5SnqiSss7JYiiwp8e voidnoi@proton.me"
+    ];
   };
-
+  users.users.root.hashedPassword = "!";
   userConfig.user = "riko";
   userConfig.host = "railjack";
-
-  #Uncomment after it's confirmed working with user riko
-  #users.mutableUsers = false;
 
   environment.systemPackages = with pkgs; [
     vim
@@ -33,6 +33,7 @@
     openssh = {
       enable = true;
       ports = [ 36573 ];
+      settings.PasswordAuthentication = false;
     };
     syncthing = {
       enable = true;
