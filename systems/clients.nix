@@ -41,7 +41,6 @@
       alsa.enable = true;
       alsa.support32Bit = true;
       pulse.enable = true;
-      jack.enable = true;
       wireplumber.enable = true;
     };
 
@@ -113,7 +112,7 @@
     fzf
     alsa-utils
     nixpkgs-review
-    unstable.electrum
+    nixpkgs2605.electrum
     swaylock
     xwayland-satellite
     swaybg
@@ -125,15 +124,25 @@
     pkgs.unstable.serenityos-emoji-font
   ];
 
-  xdg.portal = {
-    enable = true;
-    wlr.enable = true;
-    #xdgOpenUsePortal = false;
-    extraPortals = with pkgs; [
-      xdg-desktop-portal-wlr
-      xdg-desktop-portal-gtk
-    ];
-    config.common.default = "*";
+  xdg = {
+    portal = {
+      enable = true;
+      wlr.enable = true;
+      #xdgOpenUsePortal = false;
+      extraPortals = with pkgs; [
+        xdg-desktop-portal-wlr
+        xdg-desktop-portal-gtk
+      ];
+      config.common.default = "*";
+    };
+    terminal-exec = {
+      enable = true;
+      settings = {
+        default = [
+          "kitty.desktop"
+        ];
+      };
+    };
   };
 
   environment.sessionVariables = {

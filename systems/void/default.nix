@@ -92,27 +92,27 @@
 	      folders = {
 	        "org" = {
 	          path = "/home/noi/org";
-	          devices = [ "Phone" "Bebop" "Server" ];
+	          devices = [ "Phone" "Bebop" "Railjack" ];
 	        };
 	        "scripts" = {
 	          path = "/home/noi/scripts";
-	          devices = [ "Bebop" "Server" ];
+	          devices = [ "Bebop" "Railjack" ];
 	        };
           "snippets" = {
 	          path = "/home/noi/snippets";
-	          devices = [ "Bebop" "Server" ];
+	          devices = [ "Bebop" "Railjack" ];
           };
           "code" = {
 	          path = "/home/noi/Code";
-	          devices = [ "Bebop" "Server" ];
+	          devices = [ "Bebop" "Railjack" ];
           };
           "arduino" = {
 	          path = "/home/noi/Arduino";
-	          devices = [ "Bebop" "Server" ];
+	          devices = [ "Bebop" "Railjack" ];
           };
           "general" = {
 	          path = "/home/noi/sync";
-	          devices = [ "Phone" "Bebop" "Server"];
+	          devices = [ "Phone" "Bebop" "Railjack"];
           };
           "memes" = {
 	          path = "/home/noi/Imagenes/memes";
@@ -147,7 +147,7 @@
 
   virtualisation = {
     libvirtd = {
-      enable = true;
+      enable = false;
       qemu = {
         swtpm.enable = true;
       };

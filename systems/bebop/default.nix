@@ -38,27 +38,27 @@
 	      folders = {
 	        "org" = {
 	          path = "/home/ed/org";
-	          devices = [ "Phone" "Void" "Server" ];
+	          devices = [ "Phone" "Void" "Railjack" ];
 	        };
 	        "scripts" = {
 	          path = "/home/ed/scripts";
-	          devices = [ "Void" "Server" ];
+	          devices = [ "Void" "Railjack" ];
 	        };
           "snippets" = {
 	          path = "/home/ed/snippets";
-	          devices = [ "Void" "Server" ];
+	          devices = [ "Void" "Railjack" ];
           };
           "code" = {
 	          path = "/home/ed/Code";
-	          devices = [ "Void" "Server" ];
+	          devices = [ "Void" "Railjack" ];
           };
           "arduino" = {
 	          path = "/home/ed/Arduino";
-	          devices = [ "Void" "Server" ];
+	          devices = [ "Void" "Railjack" ];
           };
           "general" = {
 	          path = "/home/ed/sync";
-	          devices = [ "Phone" "Void" "Server"];
+	          devices = [ "Phone" "Void" "Railjack"];
           };
           "memes" = {
 	          path = "/home/ed/Imagenes/memes";
